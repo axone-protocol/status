@@ -4,8 +4,15 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
-    ignore:
-      - dependency-name: "upptime/*"
+    exclude-paths:
+      - ".github/workflows/graphs.yml"
+      - ".github/workflows/response-time.yml"
+      - ".github/workflows/setup.yml"
+      - ".github/workflows/site.yml"
+      - ".github/workflows/summary.yml"
+      - ".github/workflows/update-template.yml"
+      - ".github/workflows/updates.yml"
+      - ".github/workflows/uptime.yml"
     commit-message:
       prefix: ":arrow_up:"
     assignees:
