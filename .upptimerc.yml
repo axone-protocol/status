@@ -13,10 +13,6 @@ sites:
     url: "https://explore.axone.xyz"
   - name: Axone Surface
     url: "https://surface.axone.xyz"
-  - name: S3 Axone
-    url: "https://s3.axone.xyz/you_shall_not_pass.gandalf"
-    expectedStatusCodes:
-      - 401
   - name: Nemeton Program Web Site
     url: "https://nemeton.okp4.network"
 
