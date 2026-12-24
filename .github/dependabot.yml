@@ -6,9 +6,6 @@ updates:
       interval: "daily"
     commit-message:
       prefix: ":arrow_up:"
-    reviewers:
-      - amimart
-      - ccamel
     assignees:
       - amimart
       - ccamel
