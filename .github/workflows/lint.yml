@@ -42,6 +42,20 @@ jobs:
       - name: Lint yaml files
         uses: ibiqlik/action-yamllint@v3.1.1
 
+  lint-css:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Lint CSS files
+        run: npx --yes --package=stylelint@16.26.1 stylelint "**/*.css"
+
   lint-branch-name:
     runs-on: ubuntu-22.04
     if: github.actor != 'dependabot[bot]' && github.actor != 'bot-anik' && github.event_name == 'pull_request' && (github.event.action == 'opened' || github.event.action == 'reopened')
