@@ -18,13 +18,15 @@ sites:
 
 status-website:
   cname: status.axone.xyz
-  theme: dark
-  logoUrl: >-
-    https://raw.githubusercontent.com/axone-protocol/status/main/assets/axone-m0-white-transparent-1024.png
-  name: ""
-  favicon: "https://raw.githubusercontent.com/axone-protocol/status/main/assets/favicon.png"
-  introTitle: "**Axone** status and uptime page"
-  introMessage: This page shows current status of the Axone services and API.
+  themeUrl: https://status.axone.xyz/axone.css
+  links:
+    - rel: stylesheet
+      href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+  logoUrl: https://status.axone.xyz/axone.png
+  name: Axone Status
+  favicon: https://status.axone.xyz/favicon.png
+  introTitle: "Service **status**"
+  introMessage: Uptime, response times and incident history for Axone services.
   navbar:
     - title: Status
       href: /
@@ -36,4 +38,7 @@ assignees:
   - ccamel
 
 i18n:
+  liveStatus: Services
+  overallUptime: "Uptime $UPTIME"
+  averageResponseTime: "Avg. response $TIMEms"
   footer: "[Axone](https://axone.xyz) / [Docs](https://docs.axone.xyz) / [Discord](https://discord.gg/axone) / [X](https://twitter.com/axonexyz) / [Contribute](https://github.com/axone-protocol)"

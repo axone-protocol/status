@@ -1,0 +1,173 @@
+:root {
+    color-scheme: dark;
+    --orange: #ff6200;
+    --mono: 'JetBrains Mono', monospace;
+    --body-background-color: #111;
+    --body-text-color: #b0b0b0;
+    --nav-background-color: #111;
+    --nav-border-bottom-color: #292929;
+    --nav-current-border-bottom-color: var(--orange);
+    --card-background-color: #1a1a1a;
+    --card-border-color: #303030;
+    --up-border-left-color: #28d89a;
+    --degraded-border-left-color: #ffc451;
+    --down-border-left-color: #ff6675;
+    --down-background-color: #301b1e;
+    --tag-color: #111;
+    --tag-up-background-color: var(--up-border-left-color);
+    --tag-degraded-background-color: var(--degraded-border-left-color);
+    --tag-down-background-color: var(--down-border-left-color);
+    --change-background-color: #57321c;
+    --error-button-background-color: var(--orange);
+    --error-button-border-color: var(--orange);
+    --error-button-color: #111;
+    --submit-button-background-color: var(--orange);
+    --submit-button-border-color: var(--orange);
+    --submit-button-color: #111;
+}
+
+html body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: radial-gradient(ellipse 36rem 20rem at 44% 6rem, #ff620010, transparent) no-repeat var(--body-background-color);
+}
+
+#sapper .container {
+    max-width: 1100px;
+    padding: 0 clamp(1rem, 3vw, 1.75rem);
+}
+
+#sapper nav {
+    padding: 0;
+    margin-bottom: clamp(2rem, 5vw, 4rem);
+    font: 500 13px/1.5 Inter, sans-serif;
+}
+
+#sapper nav .logo, #sapper nav .logo img { margin: 0; }
+#sapper nav .logo img { height: clamp(1.2rem, 5vw, 1.75rem); }
+
+/* Keep the link name accessible alongside the wordmark. */
+#sapper nav .logo div, #sapper form.r input[type=radio] {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+}
+
+#sapper nav ul { gap: clamp(0.75rem, 3vw, 2rem); }
+#sapper nav li a { padding: 1.25rem 0; }
+nav a[aria-current], a:hover, main h1 strong { color: var(--orange); }
+a:focus-visible, form.r input:focus-visible + label { outline: 2px solid #ff8c40; outline-offset: 3px; }
+
+main h1, main h2 {
+    font: 700 clamp(2rem, 4vw, 2.5rem)/1.1 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: white;
+    overflow-wrap: anywhere;
+}
+
+main header h1 { font-size: clamp(2.75rem, 6vw, 4.75rem); margin-bottom: 0.2em; }
+#sapper header p.lead { margin: 0; font-size: 1rem; }
+main h3 { font: 400 0.875rem/1.5 var(--mono); opacity: 1; }
+main h4 { color: white; font: 500 1rem/1.4 Inter, sans-serif; }
+main .tag, main dd { font: 500 0.875rem/1.5 var(--mono); }
+
+/* The history chart paints its own teal line and dark labels on a transparent canvas. */
+main section canvas { filter: invert(1) hue-rotate(35deg) saturate(1.4); }
+
+main article { border-radius: 8px; font-size: 0.875rem; }
+main article.link:hover { border-color: #ff620070; }
+main article.link:focus-within { outline: 2px solid var(--orange); }
+main article .r a { color: #ff8c40; }
+
+main > article.up {
+    --up-border-left-color: #28d89a40;
+    width: fit-content;
+    margin-bottom: 2rem;
+    padding: 0.5rem 1rem 0.5rem 0.5rem;
+    color: #68e5b9;
+    border: 1px solid var(--up-border-left-color);
+    border-radius: 2rem;
+    background: radial-gradient(circle at 1rem 50%, #28d89a 3px, transparent 4px), #28d89a0d;
+    font: 500 0.75rem/1.5 var(--mono);
+}
+
+/* Upptime prefixes the healthy summary with a checkmark emoji. */
+main > article.up::first-letter { font-size: 0; }
+
+@media (min-width: 52rem) {
+    main:has(> header + article.up) {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+    }
+    main > section, main > .f { grid-column: 1 / -1; }
+    main > section:empty { display: none; }
+}
+
+main > .f { margin-bottom: 1rem; gap: 0.75rem; }
+main > .f h2 { margin: 0; }
+form.r { padding: 3px; border: 1px solid var(--card-border-color); border-radius: 8px; background: #1a1a1a; }
+#sapper form.r label {
+    display: block;
+    margin: 0;
+    padding: 0.5rem 0.8rem;
+    border-radius: 5px;
+    font: 500 0.8125rem/1.25 var(--mono);
+    cursor: pointer;
+}
+form.r label:hover { color: white; }
+form.r input:checked + label { background: var(--orange); color: #111; }
+
+/* Keep the time range and data binding on Upptime's original graph. */
+.live-status article.graph {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr 1.25fr 1fr;
+    align-items: center;
+    gap: 1rem;
+    background-image: none !important;
+    border-left: 1px solid var(--card-border-color) !important;
+    overflow: hidden;
+}
+
+.live-status h4 { display: flex; align-items: center; gap: 0.875rem; margin: 0; }
+.live-status h4 img { display: none; }
+.live-status .up { --state: var(--up-border-left-color); }
+.live-status .down { --state: var(--down-border-left-color); }
+.live-status .degraded { --state: var(--degraded-border-left-color); }
+.live-status h4::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--state, currentColor);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--state) 8%, transparent);
+}
+.live-status article > div { font-size: 0.75rem; }
+#sapper .live-status .data { display: block; padding: 0; font: 500 1rem/1.6 var(--mono); color: white; }
+
+.live-status article.graph::before, .live-status article.graph::after {
+    content: '';
+    grid-area: 1 / 4;
+    height: 3rem;
+    mask: var(--background) center / 100% 100% no-repeat;
+    background: var(--orange);
+    pointer-events: none;
+}
+.live-status article.graph::after {
+    transform: translateY(2px);
+    background: linear-gradient(#ff620065, transparent), var(--card-background-color);
+}
+
+@media (max-width: 48rem) {
+    .live-status article.graph { grid-template-columns: 1fr 1.2fr 1fr; padding: 1rem; gap: 0.75rem; }
+    .live-status h4 { grid-column: 1 / -1; }
+    .live-status article.graph::before, .live-status article.graph::after { grid-area: 2 / 3; height: 2.5rem; }
+    #sapper .live-status .data { font-size: 0.875rem; }
+}
+
+#sapper > footer { padding: 1.5rem 1rem 0; border-top: 1px solid var(--card-border-color); opacity: 1; font-size: 0.875rem; }
+footer a { margin: 0 clamp(0rem, 3vw - 0.6rem, 0.3rem); text-decoration: none; }
